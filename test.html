@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 Key – Practice Test (unofficial)</title>
+<style>
+:root{--acc:#1b5e7b;--acc2:#e3f0f5;--line:#d5dade;--bg:#f2f5f6;--ok:#1a7f37;--bad:#c62828}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:1rem;color:#111;background:var(--bg);display:flex;flex-direction:column}
+#app{display:flex;flex-direction:column;height:100%}
+button{font:inherit;cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);min-height:54px;display:flex;align-items:center;gap:14px;padding:6px 14px;flex-wrap:wrap}
+.brand{font-weight:bold;color:var(--acc);line-height:1.1}
+.brand small{display:block;font-weight:normal;color:#555;font-size:.75rem}
+.cand{font-size:.85rem;font-weight:bold}
+.sp{flex:1}
+.timer{font-weight:bold;font-variant-numeric:tabular-nums;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:#fafafa}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.tb{background:none;border:1px solid transparent;border-radius:4px;padding:5px 8px;font-size:.9rem}
+.tb:hover{border-color:var(--line);background:#f5f5f5}
+main{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column}
+.instr{background:#fff;border:1px solid var(--line);padding:8px 10px;margin-bottom:12px;font-size:.9rem;line-height:1.5}
+.split{flex:1;min-height:0;display:flex;gap:12px}
+.pane{overflow:auto;padding:4px 14px 80px 4px}
+.split .pane{flex:1;background:#fff;border:1px solid var(--line);padding:14px 16px 80px}
+.pane.one{max-width:900px}
+.pane h3{margin:.2em 0 .6em}
+.pane p{line-height:1.6;margin:.5em 0}
+.notice{border:1px solid #222;background:#fff;padding:12px 14px;font-family:Verdana,Geneva,sans-serif;font-size:1.05rem;line-height:1.35;max-width:360px;margin-bottom:12px;white-space:pre-line}
+.notice b{font-size:1.1rem}
+.q{margin:0 0 16px}
+.qh{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;line-height:1.4}
+.num{display:inline-block;border:1px solid var(--acc);border-radius:3px;padding:0 6px;font-weight:bold;font-size:.85rem;background:#fff;line-height:1.5;white-space:nowrap}
+.flag{margin-left:auto;background:none;border:none;font-size:1.05rem;color:#888;padding:0 4px}
+.flag.on{color:#d98200}
+.opt{display:flex;gap:8px;align-items:center;background:#fff;padding:9px 10px;margin:3px 0;border:1px solid transparent;cursor:pointer;font-size:.92rem}
+.split .opt{background:#f7f9fa}
+.opt:hover{border-color:var(--line)}
+.opt.sel{background:var(--acc2)}
+.opt.ok{border-color:var(--ok);background:#e8f5ec}
+.opt.bad{border-color:var(--bad);background:#fdecec}
+.pics{display:flex;gap:10px;flex-wrap:wrap}
+.pics .opt{flex-direction:column;width:150px;border:1px solid var(--line);padding:10px}
+.pic{font-size:3rem;line-height:1.2;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center}
+.pic.txt{font-size:1.6rem;font-weight:bold;font-family:Verdana,sans-serif}
+.gap{display:inline-block;min-width:74px;text-align:center;border:1px solid var(--acc);border-radius:3px;padding:0 6px;margin:0 2px;font-weight:bold;background:#fff;font-size:.9rem}
+input.gapin{font:inherit;width:120px;border:1px solid #777;border-radius:3px;padding:2px 6px;margin:0 3px}
+input.gapin::placeholder{color:#888;font-weight:bold;font-size:.8rem}
+input.ok,select.ok{border-color:var(--ok);background:#e8f5ec}
+input.bad,select.bad{border-color:var(--bad);background:#fdecec}
+.rv{font-size:.82rem;font-weight:bold;margin:0 4px}
+.rv.ok{color:var(--ok)}.rv.bad{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;background:#fff;padding:8px 10px;margin:4px 0;flex-wrap:wrap}
+.row b{min-width:130px}
+select{font:inherit;padding:4px 6px}
+.optlist{background:#fff;border:1px solid var(--line);padding:10px 14px;margin-bottom:12px;columns:2;max-width:520px}
+.optlist div{padding:2px 0}
+textarea{width:100%;min-height:230px;font:inherit;line-height:1.5;padding:10px;border:1px solid #777;resize:vertical}
+.wc{font-size:.85rem;color:#444;margin-top:4px}
+.model{background:#f4f8ee;border:1px solid #c9d9b3;padding:10px 12px;margin-top:10px;font-size:.9rem;line-height:1.5}
+.story{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.story div{border:1px solid #222;background:#fff;width:150px;height:110px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;position:relative}
+.story div i{position:absolute;top:3px;left:6px;font-size:.8rem;font-style:normal;font-weight:bold}
+.audio{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 10px;margin-bottom:12px;flex-wrap:wrap;font-size:.9rem}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:4px;padding:8px 14px}
+.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+details{background:#fff;border:1px solid var(--line);padding:8px 12px;margin:10px 0;font-size:.9rem;line-height:1.5;max-width:900px}
+footer{display:flex;background:#e6eaec;border-top:1px solid var(--line);min-height:44px;overflow-x:auto}
+.pt{flex:1;border:none;border-right:1px solid #fff;background:none;padding:0 12px;white-space:nowrap;color:#444;font-size:.88rem;min-height:44px}
+.pt:hover{background:#dde3e6}
+.pt span{margin-left:8px;color:#666}
+.ptact{background:#fff;display:flex;align-items:center;gap:4px;padding:0 14px;white-space:nowrap;border-top:3px solid var(--acc);margin-top:-1px}
+.ptact b{margin-right:10px;font-size:.9rem}
+.qn{border:1px solid transparent;background:none;padding:1px 5px;font-size:.88rem;border-radius:3px;color:#444}
+.qn.ans{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.qn.cur{border-color:var(--acc);font-weight:bold;color:#000}
+.qn.fl{background:#ffe3ad}
+.qn.rok{background:#cfe9d6}.qn.rbad{background:#f6caca}
+.fin{border:none;background:none;padding:0 16px;font-size:1.1rem;font-weight:bold}
+.fin:hover{background:#dde3e6}
+.arrows{position:fixed;right:24px;bottom:58px;display:flex;gap:2px}
+.arrows button{width:42px;height:42px;border:none;background:var(--acc);color:#fff;font-size:1.3rem;font-weight:bold}
+.arrows button:disabled{background:#d3d7da;color:#fff;cursor:default}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9}
+.modal>div{background:#fff;padding:22px 26px;max-width:440px;border-radius:6px;line-height:1.5}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.home{max-width:900px;margin:0 auto;padding:10px 4px 60px;width:100%}
+.home h1{color:var(--acc);margin:.4em 0 .2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:1.15rem}
+.card p{margin:0;font-size:.9rem;color:#444;line-height:1.45;flex:1}
+.note{font-size:.82rem;color:#555;line-height:1.5}
+.score{font-size:2.2rem;font-weight:bold;color:var(--acc)}
+table{border-collapse:collapse;background:#fff}
+td,th{border:1px solid var(--line);padding:6px 12px;text-align:left;font-size:.9rem}
+.board{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.board div{background:#fff;border:1px solid #222;width:120px;padding:8px;text-align:center;font-size:2.4rem}
+.board div small{display:block;font-size:.8rem}
+.name{font:inherit;padding:6px 8px;border:1px solid #777;border-radius:4px;width:240px}
+@media(max-width:800px){.split{flex-direction:column;flex:none}.split .pane{padding-bottom:20px}.pane.one,.split .pane:last-child{padding-bottom:90px}.optlist{columns:1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* =====================================================================
+   A2 Key practice simulator – unofficial. This file is the engine.
+   It opens test.html?t=test1 and loads the content from tests/test1.js.
+   Optional real audio: audio/<test id>/listening-part2.mp3, -part3.mp3 and
+   -part5.mp3 (repeats included). If a file is missing, the browser's own
+   voice reads the script.
+   ===================================================================== */
+let TESTS=null,TITLE='';
+const TID=(new URLSearchParams(location.search).get('t')||'test1').replace(/[^\w-]/g,'');
+
+/* ---------------- state ---------------- */
+const KEY='a2key-sim-v2';
+let DB={name:'',timed:true,font:16,tests:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tests)DB=Object.assign(DB,s)}catch(e){}
+DB.t=DB.tests[TID]=DB.tests[TID]||{};
+const save=()=>{try{const o=Object.assign({},DB);delete o.t;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let V={screen:'home',id:null,pi:0,si:0,review:false,modal:null};
+let tick=null;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=()=>TESTS[V.id], ST=()=>DB.t[V.id];
+const newState=id=>({ans:{},flags:{},left:TESTS[id].minutes*60,done:false});
+const words=s=>String(s||'').trim().split(/\s+/).filter(Boolean).length;
+const norm=s=>String(s||'').toLowerCase().replace(/£|\b[ap]\.?m\.?\b|pounds?/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const LET='ABCDEFGH';
+function answered(it,st){const a=st.ans[it.n];return a!==undefined&&a!==null&&String(a).trim()!==''}
+function correct(it,st){const a=st.ans[it.n];if(it.type==='writing')return null;if(!answered(it,st))return false;
+  if(it.type==='text')return it.ans.map(norm).includes(norm(a));return Number(a)===it.ans}
+function right(it){if(it.type==='text')return it.ans[0];if(it.type==='select')return LET[it.ans]+' '+T().parts[V.pi].options[it.ans];return LET[it.ans]+' '+it.opts[it.ans]}
+
+/* ---------------- speech ---------------- */
+const TTS={tok:0,el:null,
+ voices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}},
+ pick(sp){const all=this.voices();const gb=all.filter(v=>/en[-_]GB/i.test(v.lang));const vs=gb.length?gb:all;
+  const f=vs.find(v=>/female|hazel|susan|libby|sonia|kate|serena|martha|zira|samantha|karen|moira|tessa|fiona|maisie/i.test(v.name));
+  const m=vs.find(v=>/\bmale\b|george|ryan|daniel|thomas|david|mark|arthur|oliver|james/i.test(v.name));
+  const d=f||vs[0]||null;
+  if(sp==='M')return m&&m!==d?{voice:m,pitch:1}:{voice:d,pitch:.65};
+  if(sp==='W')return{voice:d,pitch:1.15};
+  return{voice:m&&m!==d?m:d,pitch:.9}},
+ say(q){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(q.text);const v=this.pick(q.sp);if(v.voice)u.voice=v.voice;u.lang=v.voice?v.voice.lang:'en-GB';u.pitch=v.pitch;u.rate=.97;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})},
+ async run(queue){const my=++this.tok;try{speechSynthesis.cancel()}catch(e){}
+  for(const q of queue){if(my!==this.tok)return false;if(q.pause)await new Promise(r=>setTimeout(r,q.pause));else await this.say(q)}
+  return my===this.tok},
+ stop(){this.tok++;try{speechSynthesis.cancel()}catch(e){}if(this.el){this.el.pause();this.el=null}}
+};
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function queueFor(intro,lines){const body=[];lines.forEach(([sp,t])=>(t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(s=>{if(s.trim())body.push({sp,text:s.trim()})}));
+ return[{sp:'N',text:intro},{pause:900},...body,{pause:2500},{sp:'N',text:'Now listen again.'},{pause:900},...body]}
+function play(){const p=T().parts[V.pi];const stat=m=>{const e=$('#astat');if(e)e.textContent=m};
+ TTS.stop();
+ const tts=()=>{let q;
+  if(p.layout==='single'){const it=p.items[V.si];q=queueFor('Question '+it.n+'. '+it.q,it.audio)}else q=queueFor(p.intro,p.audio);
+  if(!('speechSynthesis'in window)){stat('This browser cannot read the recording aloud. Try Chrome or Edge.');return}
+  stat('Playing… (you will hear it twice)');TTS.run(q).then(ok=>{if(ok)stat('Recording finished.')})};
+ if(p.layout==='single'){tts();return}
+ const a=new Audio('audio/'+TID+'/listening-part'+(V.pi+1)+'.mp3');let used=false;TTS.el=a;const my=TTS.tok;
+ a.oncanplay=()=>{if(used||my!==TTS.tok)return;used=true;stat('Playing…');a.play().catch(()=>tts());a.onended=()=>stat('Recording finished.')};
+ a.onerror=()=>{if(used||my!==TTS.tok)return;used=true;TTS.el=null;tts()};
+ setTimeout(()=>{if(!used&&my===TTS.tok){used=true;TTS.el=null;tts()}},2500);
+}
+
+/* ---------------- rendering ---------------- */
+function render(){const app=$('#app');document.documentElement.style.fontSize=DB.font+'px';
+ if(V.screen==='home')app.innerHTML=home();
+ else if(V.screen==='speaking')app.innerHTML=speaking();
+ else if(V.screen==='result')app.innerHTML=result();
+ else app.innerHTML=topBar()+'<main id="main">'+mainHtml()+'</main>'+arrows()+'<footer id="foot">'+foot()+'</footer>';
+ if(V.modal)app.insertAdjacentHTML('beforeend',V.modal);
+ const m=$('#main');if(m)m.scrollTop=0}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function topBar(){const st=V.id&&ST();
+ return `<div class="top"><div class="brand">A2 Key practice<small>${esc(TITLE)}${V.id?' · '+esc(T().title):''}</small></div>
+ <div class="cand">${DB.name?'Candidate: '+esc(DB.name):''}</div><div class="sp"></div>
+ ${V.screen==='test'&&!V.review&&DB.timed?`<div class="timer" id="timer">${fmt(st.left)}</div>`:''}
+ ${V.review?'<b style="color:var(--acc)">Review mode</b>':''}
+ <button class="tb" data-act="font" data-d="-1" title="Smaller text">A−</button><button class="tb" data-act="font" data-d="1" title="Bigger text">A+</button>
+ <button class="tb" data-act="${V.review?'toresult':'exit'}">${V.review?'Back to results':'Exit'}</button></div>`}
+function fill(html,p,st){return html.replace(/\[\[(\d+)\]\]/g,(_,n)=>{const it=p.items.find(i=>i.n==n);
+  if(it.type==='text'){const ok=V.review?correct(it,st):null;
+   return `<input class="gapin ${V.review?(ok?'ok':'bad'):''}" data-n="${n}" placeholder="${n}" value="${esc(st.ans[n]||'')}" ${V.review?'disabled':''} autocomplete="off" spellcheck="false">`+(V.review&&!ok?`<span class="rv bad">${esc(it.ans[0])}</span>`:'')}
+  const a=st.ans[n];return `<span class="gap" id="gap${n}">${a!==undefined?esc(it.opts[a]):n}</span>`})}
+function qHtml(it,p,st){const fl=`<button class="flag ${st.flags[it.n]?'on':''}" data-act="flag" data-n="${it.n}" title="Mark for review">${st.flags[it.n]?'★':'☆'}</button>`;
+ const head=`<div class="qh"><span class="num">${it.n}</span><span>${it.q||''}</span>${V.review?'':fl}</div>`;
+ if(it.type==='writing'){const w=words(st.ans[it.n]);
+  return `<div class="q" id="q${it.n}">${head}<textarea data-n="${it.n}" ${V.review?'disabled':''} spellcheck="false" placeholder="Write your answer here…">${esc(st.ans[it.n]||'')}</textarea>
+  <div class="wc">Words: <b id="wc${it.n}">${w}</b> (minimum ${it.min})</div>
+  ${V.review?`<div class="model"><b>Check your answer</b><ul>${it.check.map(c=>'<li>'+c+'</li>').join('')}</ul><b>Model answer</b><br>${esc(it.model).replace(/\n/g,'<br>')}</div>`:''}</div>`}
+ if(it.type==='select'){const ok=V.review?correct(it,st):null;
+  return `<div class="row" id="q${it.n}"><span class="num">${it.n}</span><b>${it.label}</b><select data-n="${it.n}" class="${V.review?(ok?'ok':'bad'):''}" ${V.review?'disabled':''}><option value=""></option>${p.options.map((o,i)=>`<option value="${i}" ${String(st.ans[it.n])===String(i)?'selected':''}>${LET[i]} ${o}</option>`).join('')}</select>${V.review&&!ok?`<span class="rv bad">${esc(right(it))}</span>`:''}${V.review?'':fl}</div>`}
+ return `<div class="q" id="q${it.n}">${head}<div class="opts ${it.pics?'pics':''}">${it.opts.map((o,i)=>{const sel=Number(st.ans[it.n])===i&&st.ans[it.n]!==undefined;
+   let c=sel?'sel':'';if(V.review){if(i===it.ans)c='ok';else if(sel)c='bad'}
+   return `<label class="opt ${c}"><input type="radio" name="q${it.n}" data-n="${it.n}" value="${i}" ${sel?'checked':''} ${V.review?'disabled':''}>${it.pics?`<span class="pic ${/^[\d.]+$/.test(o)?'txt':''}">${o}</span>`:`<span>${o}</span>`}</label>`}).join('')}</div></div>`}
+function mainHtml(){const p=T().parts[V.pi],st=ST();
+ let h=`<div class="instr"><b>${p.range}</b><br>${p.instr}</div>`;
+ if(V.id==='listening'){
+  if(!V.review)h+=`<div class="audio"><button class="btn" data-act="play">▶ Play</button><button class="btn alt" data-act="stop">■ Stop</button><span id="astat">${p.layout==='single'?'Recording for question '+p.items[V.si].n:'Recording for '+p.name}</span></div>`;
+  else{const lines=p.layout==='single'?p.items[V.si].audio:p.audio;h+=`<details><summary><b>Script</b></summary>${lines.map(([s,t])=>`<p><b>${s==='M'?'Man':'Woman'}:</b> ${t}</p>`).join('')}</details>`}}
+ if(p.options)h+=`<div class="optlist">${p.options.map((o,i)=>`<div><b>${LET[i]}</b>&nbsp; ${o}</div>`).join('')}</div>`;
+ if(p.layout==='single'){const it=p.items[V.si];h+=`<div class="pane one">${it.stim||''}${qHtml(it,p,st)}</div>`}
+ else{const rest=p.items.filter(i=>i.type!=='text').map(i=>qHtml(i,p,st)).join('');
+  if(p.left)h+=`<div class="split"><div class="pane">${fill(p.left,p,st)}</div><div class="pane">${rest}</div></div>`;
+  else h+=`<div class="pane one">${p.body?fill(p.body,p,st):''}${rest}</div>`}
+ return h}
+function foot(){const t=T(),st=ST();
+ return t.parts.map((p,pi)=>{
+  if(pi===V.pi)return `<div class="ptact"><b>${p.name}</b>${p.items.map((it,si)=>{let c='qn';if(answered(it,st))c+=' ans';if(st.flags[it.n])c+=' fl';
+    if(p.layout==='single'&&si===V.si)c+=' cur';if(V.review&&it.type!=='writing')c+=correct(it,st)?' rok':' rbad';
+    return `<button class="${c}" data-act="goq" data-pi="${pi}" data-si="${si}">${it.n}</button>`}).join('')}</div>`;
+  const n=p.items.filter(it=>answered(it,st)).length;
+  return `<button class="pt" data-act="goq" data-pi="${pi}" data-si="0">${p.name}<span>${n} of ${p.items.length}</span></button>`}).join('')+
+  (V.review?'':'<button class="fin" data-act="askfinish" title="Finish the test">✓</button>')}
+function pos(){const t=T();const list=[];t.parts.forEach((p,pi)=>{if(p.layout==='single')p.items.forEach((_,si)=>list.push([pi,si]));else list.push([pi,0])});
+ const i=list.findIndex(([a,b])=>a===V.pi&&b===(T().parts[V.pi].layout==='single'?V.si:0));return{list,i}}
+function arrows(){const{list,i}=pos();return `<div class="arrows"><button data-act="prev" ${i<=0?'disabled':''} title="Previous">←</button><button data-act="next" ${i>=list.length-1?'disabled':''} title="Next">→</button></div>`}
+function go(pi,si){TTS.stop();V.pi=pi;V.si=T().parts[pi].layout==='single'?si:0;render();
+ if(T().parts[pi].layout!=='single'&&si>0){const it=T().parts[pi].items[si];const e=$('#q'+it.n)||$(`[data-n="${it.n}"]`);if(e){e.scrollIntoView({block:'center'});if(e.focus)e.focus()}}}
+
+function home(){const card=(id,title,txt)=>{const st=DB.t[id];const prog=st&&!st.done&&Object.keys(st.ans).length;
+  return `<div class="card"><h2>${title}</h2><p>${txt}</p>
+  ${st&&st.done?`<button class="btn" data-act="open" data-id="${id}">See my results</button><button class="btn alt" data-act="restart" data-id="${id}">Start again</button>`:
+   prog?`<button class="btn" data-act="open" data-id="${id}">Continue</button><button class="btn alt" data-act="restart" data-id="${id}">Start again</button>`:
+   `<button class="btn" data-act="restart" data-id="${id}">Start</button>`}</div>`};
+ return topBar()+`<main><div class="home"><p style="margin:0"><a href="index.html">← All tests</a></p><h1>${esc(TITLE)}</h1>
+ <p>Practise the format of the digital A2 Key exam: the same parts, the same kinds of question and the same way of moving between them.</p>
+ <p><label>Your name (optional): <input class="name" id="name" value="${esc(DB.name)}" placeholder="Name"></label></p>
+ <p><label><input type="checkbox" id="timed" ${DB.timed?'checked':''}> Use the exam clock (the test finishes when the time ends)</label></p>
+ <div class="cards">
+ ${card('rw','Reading and Writing','7 parts · 32 questions · 60 minutes. Questions 1–30 are marked automatically. For the two writing tasks you get a checklist and a model answer.')}
+ ${card('listening','Listening','5 parts · 25 questions · about 30 minutes. Use headphones. Each recording is played twice.')}
+ <div class="card"><h2>Speaking</h2><p>2 parts · 8–10 minutes · two candidates together. Practice questions to use with a partner.</p><button class="btn" data-act="speaking">Open</button></div>
+ </div>
+ <p class="note"><b>How it works.</b> Use the bar at the bottom to move between parts and questions, or the arrows on the right. The star marks a question to check later. Press ✓ when you finish. Your answers are saved in this browser only – nothing is sent anywhere.</p>
+ <p class="note"><b>Español.</b> Simulador no oficial para practicar el formato del examen A2 Key en ordenador. Los textos y las preguntas son material de práctica original, no preguntas reales de examen. Los test de muestra oficiales están en <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/preparation/" target="_blank" rel="noopener">cambridgeenglish.org</a>.</p>
+ <p class="note">This is an independent practice tool. It is not produced or endorsed by Cambridge University Press &amp; Assessment.</p>
+ </div></main>`}
+function speaking(){return topBar()+`<main><div class="home"><h1>Speaking practice</h1>
+ <p>The Speaking test is face to face, with two candidates and two examiners. It takes 8–10 minutes. Work with a partner: one person reads the examiner’s questions.</p>
+ <h2>Part 1 (3–4 minutes) – questions about you</h2>
+ <div class="pane"><p><b>Phase 1</b></p><ul style="line-height:1.9"><li>What’s your name?</li><li>Where are you from?</li><li>Do you work or are you a student?</li><li>Where do you live?</li></ul>
+ <p><b>Phase 2 – topic: free time</b></p><ul style="line-height:1.9"><li>What do you like doing at the weekend?</li><li>Who do you spend your free time with?</li><li>How often do you watch films?</li><li><b>Now, please tell me something about a hobby you would like to try.</b></li></ul>
+ <p><b>Phase 2 – topic: food</b></p><ul style="line-height:1.9"><li>What is your favourite meal of the day?</li><li>Who cooks in your home?</li><li>Where do you usually have lunch?</li><li><b>Now, please tell me something about a restaurant you like.</b></li></ul></div>
+ <h2>Part 2 (5–6 minutes) – talk together</h2>
+ <div class="pane"><p><b>Phase 1.</b> Here are some pictures that show different ways of travelling. <b>Do you like these different ways of travelling? Say why or why not.</b> Talk together for one or two minutes.</p>
+ <div class="board"><div>🚆<small>train</small></div><div>🚗<small>car</small></div><div>✈️<small>plane</small></div><div>🚲<small>bike</small></div><div>🚌<small>bus</small></div></div>
+ <p>Examiner’s questions:</p><ul style="line-height:1.9"><li>Do you think travelling by plane is exciting? Why? / Why not?</li><li>Do you think travelling by bike is dangerous?</li><li>Which of these ways of travelling do you like best?</li></ul>
+ <p><b>Phase 2.</b></p><ul style="line-height:1.9"><li>Do you prefer travelling alone or with friends? Why?</li><li>Would you like to travel to another country next year? Where?</li></ul></div>
+ <p class="note"><b>Tips.</b> Give more than one word: answer and add a reason (<i>because…</i>). In Part 2, ask your partner questions too: <i>What do you think? Do you agree?</i> If you don’t understand, say: <i>Sorry, can you repeat that, please?</i></p>
+ <p><button class="btn" data-act="home">Back</button></p></div></main>`}
+function totals(){const t=T(),st=ST();let ok=0,tot=0;const rows=t.parts.map(p=>{const its=p.items.filter(i=>i.type!=='writing');const c=its.filter(i=>correct(i,st)).length;ok+=c;tot+=its.length;return{p,c,n:its.length}});return{ok,tot,rows}}
+function result(){const t=T(),st=ST(),{ok,tot,rows}=totals();const pct=Math.round(ok/tot*100);
+ const wr=[];t.parts.forEach(p=>p.items.forEach(i=>{if(i.type==='writing')wr.push([p,i])}));
+ return topBar()+`<main><div class="home"><h1>${esc(t.title)} – results</h1>
+ <p class="score">${ok} / ${tot} <span style="font-size:1rem;color:#444">(${pct}%)</span></p>
+ <table><tr><th>Part</th><th>Correct</th></tr>${rows.map(r=>`<tr><td>${r.p.name}</td><td>${r.n?r.c+' / '+r.n:'writing – not marked automatically'}</td></tr>`).join('')}</table>
+ ${wr.length?`<h2>Your writing</h2><p class="note">The computer cannot mark writing. Compare your text with the checklist and the model answer in Review, or send it to your teacher.</p>`+wr.map(([p,i])=>`<div class="model" style="background:#fff;border-color:var(--line)"><b>${p.name} – Question ${i.n}</b> (${words(st.ans[i.n])} words, minimum ${i.min})<br>${esc(st.ans[i.n]||'— no answer —').replace(/\n/g,'<br>')}</div>`).join(''):''}
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" data-act="review">Review my answers</button><button class="btn alt" data-act="download">Download my results (.txt)</button><button class="btn alt" data-act="restart" data-id="${V.id}">Try again</button><button class="btn alt" data-act="home">Home</button></p>
+ <p class="note">In the real exam, Reading and Writing is 50% of your total mark, Listening 25% and Speaking 25%. As a rough guide, about 70% correct is the level you need to pass A2 Key.</p></div></main>`}
+function report(){const t=T(),st=ST(),{ok,tot}=totals();let s=`A2 Key practice – ${TITLE} – ${t.title}\nName: ${DB.name||'-'}\nDate: ${new Date().toLocaleString()}\nScore: ${ok} / ${tot}\n\n`;
+ t.parts.forEach(p=>{s+=p.name+'\n';p.items.forEach(i=>{if(i.type==='writing')s+=`  Q${i.n} (${words(st.ans[i.n])} words):\n${st.ans[i.n]||'-'}\n`;
+  else{const a=st.ans[i.n];const shown=!answered(i,st)?'-':i.type==='text'?a:LET[a];s+=`  Q${i.n}: ${shown} ${correct(i,st)?'OK':'X'}\n`}});s+='\n'});return s}
+
+/* ---------------- actions ---------------- */
+function startClock(){clearInterval(tick);if(!DB.timed)return;tick=setInterval(()=>{if(V.screen!=='test'||V.review||V.modal)return;const st=ST();st.left--;
+  const e=$('#timer');if(e){e.textContent=fmt(st.left);e.classList.toggle('low',st.left<=300)}
+  if(st.left%10===0)save();if(st.left<=0)finish()},1000)}
+function finish(){TTS.stop();clearInterval(tick);ST().done=true;{const r=totals();ST().score={ok:r.ok,tot:r.tot}}save();V.modal=null;V.screen='result';render()}
+function modal(h){V.modal=`<div class="modal"><div>${h}</div></div>`;render()}
+const ACT={
+ home(){TTS.stop();clearInterval(tick);V={screen:'home',id:null,pi:0,si:0,review:false,modal:null};render()},
+ speaking(){V.screen='speaking';render()},
+ open(d){V.id=d.id;V.pi=0;V.si=0;V.review=false;if(ST().done){V.screen='result'}else{V.screen='test';startClock()}render()},
+ restart(d){const st=DB.t[d.id];
+  if(st&&Object.keys(st.ans).length&&!d.yes){V.id=d.id;modal(`<b>Start again?</b><p>Your saved answers for this test will be deleted.</p><div class="acts"><button class="btn alt" data-act="closemodal">Cancel</button><button class="btn" data-act="restart" data-id="${d.id}" data-yes="1">Start again</button></div>`);return}
+  DB.t[d.id]=newState(d.id);save();V={screen:'test',id:d.id,pi:0,si:0,review:false,modal:null};startClock();render()},
+ closemodal(){V.modal=null;if(V.screen==='home')V.id=null;render()},
+ exit(){if(V.screen!=='test'){ACT.home();return}modal(`<b>Leave the test?</b><p>Your answers are saved. You can continue later from the home page.</p><div class="acts"><button class="btn alt" data-act="closemodal">Stay</button><button class="btn" data-act="home">Leave</button></div>`)},
+ font(d){DB.font=Math.min(22,Math.max(13,DB.font+Number(d.d)));save();document.documentElement.style.fontSize=DB.font+'px'},
+ flag(d){const st=ST();st.flags[d.n]=!st.flags[d.n];save();const m=$('#main').scrollTop;render();$('#main').scrollTop=m},
+ goq(d){go(Number(d.pi),Number(d.si))},
+ prev(){const{list,i}=pos();if(i>0)go(...list[i-1])},
+ next(){const{list,i}=pos();if(i<list.length-1)go(...list[i+1])},
+ play(){play()},stop(){TTS.stop();const e=$('#astat');if(e)e.textContent='Stopped.'},
+ askfinish(){const st=ST();let blank=0,fl=0;T().parts.forEach(p=>p.items.forEach(i=>{if(!answered(i,st))blank++;if(st.flags[i.n])fl++}));
+  modal(`<b>Finish the test?</b><p>${blank?`You have <b>${blank}</b> question${blank>1?'s':''} without an answer.`:'You have answered all the questions.'}${fl?` You marked <b>${fl}</b> for review.`:''}</p><p>After you finish, you cannot change your answers.</p><div class="acts"><button class="btn alt" data-act="closemodal">Go back</button><button class="btn" data-act="finish">Finish</button></div>`)},
+ finish(){finish()},
+ review(){V.review=true;V.screen='test';V.pi=0;V.si=0;render()},
+ toresult(){TTS.stop();V.review=false;V.screen='result';render()},
+ download(){const b=new Blob([report()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='a2-key-'+TID+'-'+V.id+'-'+(DB.name||'results').replace(/[^\w-]+/g,'_')+'.txt';document.body.appendChild(a);a.click();a.remove()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset)});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='timed'){DB.timed=el.checked;save();return}
+ if(!el.dataset.n||V.review||V.screen!=='test')return;const st=ST(),n=el.dataset.n;
+ if(el.type==='radio'){st.ans[n]=Number(el.value);document.querySelectorAll(`input[name="q${n}"]`).forEach(r=>r.closest('.opt').classList.toggle('sel',r.checked));
+  const g=$('#gap'+n);if(g)g.textContent=el.closest('.opt').textContent.trim()}
+ else if(el.tagName==='SELECT'){if(el.value==='')delete st.ans[n];else st.ans[n]=Number(el.value)}
+ save();$('#foot').innerHTML=foot()});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='name'){DB.name=el.value.trim();save();return}
+ if(!el.dataset.n||V.review||V.screen!=='test')return;if(el.type==='radio'||el.tagName==='SELECT')return;
+ ST().ans[el.dataset.n]=el.value;const w=$('#wc'+el.dataset.n);if(w)w.textContent=words(el.value);save();$('#foot').innerHTML=foot()});
+window.addEventListener('beforeunload',()=>{TTS.stop();save()});
+(function(){const fail=()=>{$('#app').innerHTML='<main><div class="home"><h1>Test not found</h1><p><a href="index.html">Back to all tests</a></p></div></main>'};
+ const sc=document.createElement('script');sc.src='tests/'+TID+'.js';
+ sc.onload=()=>{const d=(window.A2KEY_TESTS||{})[TID];if(!d||!d.rw||!d.listening){fail();return}TESTS=d;TITLE=d.title||TID;document.title=TITLE+' – A2 Key practice (unofficial)';render()};
+ sc.onerror=fail;document.head.appendChild(sc)})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 Key – Practice Tests (unofficial)</title>
+<style>
+:root{--acc:#1b5e7b;--line:#d5dade;--bg:#f2f5f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;background:var(--bg);line-height:1.5}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px}
+.brand{font-weight:bold;color:var(--acc);font-size:1.1rem}
+.brand small{display:block;font-weight:normal;color:#555;font-size:.8rem}
+main{max-width:980px;margin:0 auto;padding:18px 18px 60px}
+h1{color:var(--acc);margin:.3em 0 .2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{margin:0;font-size:1.15rem}
+.card p{margin:0;font-size:.88rem;color:#444;flex:1}
+.card.soon{opacity:.55}
+.tag{font-size:.8rem;border-radius:3px;padding:2px 8px;align-self:flex-start;background:#eef1f3;color:#444}
+.tag.done{background:#e8f5ec;color:#1a7f37}.tag.prog{background:#fff3d6;color:#8a5a00}
+.btn{background:var(--acc);color:#fff;border-radius:4px;padding:8px 14px;text-align:center;font-size:.95rem}
+.box{background:#fff;border:1px solid var(--line);padding:14px 18px;margin:14px 0}
+.box h3{margin:.2em 0 .4em}
+.note{font-size:.84rem;color:#555}
+ul{margin:.3em 0;padding-left:1.2em}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">A2 Key practice<small>unofficial simulator</small></div></div>
+<main>
+<h1>A2 Key practice tests</h1>
+<p>Choose a test. Each one has <b>Reading and Writing</b> (60 minutes), <b>Listening</b> (about 30 minutes) and <b>Speaking</b> practice, in the same format as the digital exam.</p>
+<div class="cards" id="cards"></div>
+<div class="box"><h3>Before you start</h3><ul>
+<li>Use a computer or a tablet, and headphones for the Listening.</li>
+<li>Chrome or Edge work best.</li>
+<li>Your answers are saved in this browser only. Nothing is sent anywhere, and you do not need an account.</li>
+<li>Questions with one correct answer are marked automatically. For the writing tasks you get a checklist and a model answer.</li></ul></div>
+<div class="box"><h3>En español</h3><p style="margin:0">Elige un test. Cada uno tiene las tres partes del examen A2 Key en ordenador, con el mismo formato y la misma forma de moverse entre preguntas. Las respuestas se guardan solo en tu navegador y puedes dejar un test a medias y continuar otro día. Los textos y las preguntas son material de práctica original, no preguntas reales de examen: los test de muestra oficiales están en <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/preparation/" target="_blank" rel="noopener">cambridgeenglish.org</a>.</p></div>
+<p class="note">This is an independent practice tool. It is not produced or endorsed by Cambridge University Press &amp; Assessment.</p>
+</main>
+<script src="tests/list.js"></script>
+<script>
+"use strict";
+(function(){
+ let db={};try{db=(JSON.parse(localStorage.getItem('a2key-sim-v2'))||{}).tests||{}}catch(e){}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const part=(st,label)=>{if(!st)return '';if(st.done&&st.score)return `<span class="tag done">${label}: ${st.score.ok} / ${st.score.tot}</span>`;
+  if(Object.keys(st.ans||{}).length)return `<span class="tag prog">${label}: in progress</span>`;return ''};
+ document.getElementById('cards').innerHTML=(window.A2KEY_LIST||[]).map(t=>{
+  if(t.soon)return `<div class="card soon"><h2>${esc(t.title)}</h2><p>Coming soon</p></div>`;
+  const s=db[t.id]||{};const tags=part(s.rw,'Reading and Writing')+part(s.listening,'Listening');
+  return `<a class="card" href="test.html?t=${encodeURIComponent(t.id)}"><h2>${esc(t.title)}</h2><p>${t.note?esc(t.note):'Reading and Writing · Listening · Speaking'}</p>${tags}<span class="btn">${tags?'Open':'Start'}</span></a>`}).join('');
+})();
+</script>
+</body>
+</html>
