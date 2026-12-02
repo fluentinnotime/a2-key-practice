@@ -25,7 +25,8 @@ main{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:
 .split{flex:1;min-height:0;display:flex;gap:12px}
 .pane{overflow:auto;padding:4px 14px 80px 4px}
 .split .pane{flex:1;background:#fff;border:1px solid var(--line);padding:14px 16px 80px}
-.pane.one{max-width:900px}
+.pane.one{max-width:1240px}
+.pane.one .notice,.pane.one .q:not(.picq){max-width:900px}
 .pane h3{margin:.2em 0 .6em}
 .pane p{line-height:1.6;margin:.5em 0}
 .notice{border:1px solid #222;background:#fff;padding:12px 14px;font-family:Verdana,Geneva,sans-serif;font-size:1.05rem;line-height:1.35;max-width:360px;margin-bottom:12px;white-space:pre-line}
@@ -41,10 +42,13 @@ main{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:
 .opt.sel{background:var(--acc2)}
 .opt.ok{border-color:var(--ok);background:#e8f5ec}
 .opt.bad{border-color:var(--bad);background:#fdecec}
-.pics{display:flex;gap:10px;flex-wrap:wrap}
-.pics .opt{flex-direction:column;width:150px;border:1px solid var(--line);padding:10px}
-.pic{font-size:3rem;line-height:1.2;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center}
-.pic.txt{font-size:1.6rem;font-weight:bold;font-family:Verdana,sans-serif}
+.pics{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.pics .opt{flex-direction:column-reverse;flex:1 1 220px;max-width:390px;background:#fff;border:1px solid transparent;padding:14px 14px 16px;gap:12px}
+.pics .opt:hover{background:#e9ecee;border-color:transparent}
+.pics .opt.sel{background:var(--acc2)}
+.pic{width:100%;font-size:4rem;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
+.pic svg{width:100%;height:auto;max-height:260px;display:block}
+.picq .qh span:nth-child(2){font-weight:bold}
 .gap{display:inline-block;min-width:74px;text-align:center;border:1px solid var(--acc);border-radius:3px;padding:0 6px;margin:0 2px;font-weight:bold;background:#fff;font-size:.9rem}
 input.gapin{font:inherit;width:120px;border:1px solid #777;border-radius:3px;padding:2px 6px;margin:0 3px}
 input.gapin::placeholder{color:#888;font-weight:bold;font-size:.8rem}
@@ -106,6 +110,7 @@ td,th{border:1px solid var(--line);padding:6px 12px;text-align:left;font-size:.9
 </head>
 <body>
 <div id="app"></div>
+<script src="pics.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -198,9 +203,10 @@ function qHtml(it,p,st){const fl=`<button class="flag ${st.flags[it.n]?'on':''}"
   ${V.review?`<div class="model"><b>Check your answer</b><ul>${it.check.map(c=>'<li>'+c+'</li>').join('')}</ul><b>Model answer</b><br>${esc(it.model).replace(/\n/g,'<br>')}</div>`:''}</div>`}
  if(it.type==='select'){const ok=V.review?correct(it,st):null;
   return `<div class="row" id="q${it.n}"><span class="num">${it.n}</span><b>${it.label}</b><select data-n="${it.n}" class="${V.review?(ok?'ok':'bad'):''}" ${V.review?'disabled':''}><option value=""></option>${p.options.map((o,i)=>`<option value="${i}" ${String(st.ans[it.n])===String(i)?'selected':''}>${LET[i]} ${o}</option>`).join('')}</select>${V.review&&!ok?`<span class="rv bad">${esc(right(it))}</span>`:''}${V.review?'':fl}</div>`}
- return `<div class="q" id="q${it.n}">${head}<div class="opts ${it.pics?'pics':''}">${it.opts.map((o,i)=>{const sel=Number(st.ans[it.n])===i&&st.ans[it.n]!==undefined;
+ return `<div class="q ${it.pics?'picq':''}" id="q${it.n}">${head}<div class="opts ${it.pics?'pics':''}">${it.opts.map((o,i)=>{const sel=Number(st.ans[it.n])===i&&st.ans[it.n]!==undefined;
    let c=sel?'sel':'';if(V.review){if(i===it.ans)c='ok';else if(sel)c='bad'}
-   return `<label class="opt ${c}"><input type="radio" name="q${it.n}" data-n="${it.n}" value="${i}" ${sel?'checked':''} ${V.review?'disabled':''}>${it.pics?`<span class="pic ${/^[\d.]+$/.test(o)?'txt':''}">${o}</span>`:`<span>${o}</span>`}</label>`}).join('')}</div></div>`}
+   return `<label class="opt ${c}"><input type="radio" name="q${it.n}" data-n="${it.n}" value="${i}" ${sel?'checked':''} ${V.review?'disabled':''}>${it.pics?`<span class="pic">${picHtml(o)}</span>`:`<span>${o}</span>`}</label>`}).join('')}</div></div>`}
+function picHtml(o){if(/^\d{1,2}\.\d{2}$/.test(o)&&window.A2KEY_CLOCK)return A2KEY_CLOCK(o);return (window.A2KEY_PICS||{})[o]||esc(o)}
 function mainHtml(){const p=T().parts[V.pi],st=ST();
  let h=`<div class="instr"><b>${p.range}</b><br>${p.instr}</div>`;
  if(V.id==='listening'){
