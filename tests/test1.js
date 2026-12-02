@@ -117,5 +117,53 @@ Teacher’s name: Mr [[10]]</div>`,
   options:['bag','book','clock','hat','lamp','picture','plant','shoes'],
   audio:[['W','Hi Nick. Did you go to the Sunday market with your family?'],['M','Yes, it was great. We were there all morning, and everyone bought something.'],['W','What did your mother get? She loves plants, doesn’t she?'],['M','She does, but she says the garden is full now. She found an old clock for the kitchen. It’s really beautiful.'],['W','And your father? Did he buy more books?'],['M','Not this time. He looked at some shoes for a long time, but they were too small. In the end he bought a hat for the summer.'],['W','What about your sister?'],['M','She wanted a picture for her bedroom, but it was very expensive. So she bought a book about art. It was only two pounds.'],['W','That’s cheap! Did your brother buy anything? He never spends money!'],['M','I know! He needs a new bag for college, but he didn’t like any of them. He got a lamp for his desk. He says he needs it to study at night.'],['W','And your grandmother?'],['M','She already has hundreds of books, so she didn’t want any more. She bought a plant for her balcony. A big one! I had to carry it home.'],['W','Poor you! And what about you?'],['M','Me? I only bought a coffee. I was too tired to shop!']],
   items:[{n:21,type:'select',label:'His mother',ans:2},{n:22,type:'select',label:'His father',ans:3},{n:23,type:'select',label:'His sister',ans:1},{n:24,type:'select',label:'His brother',ans:4},{n:25,type:'select',label:'His grandmother',ans:6}]}
-]}
+]},
+speaking:{
+ notice:`<b>Nivel A1.</b> Estas respuestas de ejemplo son de un nivel A1. En un A1 no se espera más de ti. Siempre las puedes mejorar para niveles más altos.<br><span lang="en"><b>A1 level.</b> These model answers are A1 level. This is all you need at A1. You can always make them better for higher levels.</span>`,
+ intro:`<p>The Speaking test is face to face, with two candidates and two examiners. It takes 8–10 minutes. Read the question, think about your answer, and then listen to the model answer. Then say <b>your</b> answer aloud.</p>`,
+ tips:{
+  basic:'<b>Datos personales</b>: present simple. Respuesta corta y clara.',
+  habit:'<b>Hábitos</b>: present simple + adverbio de frecuencia (<i>always, usually, often, sometimes, never</i>).',
+  belief:'<b>Opiniones y gustos</b>: present simple (<i>I think…, I like…, I prefer…</i>).',
+  past:'<b>Pasado</b>: past simple (<i>went, saw, was, liked</i>). No arriesgues con el present perfect.',
+  hyp:'<b>Preguntas hipotéticas</b>: <i>would</i> (<i>I would like…, I would go…, I would visit…</i>).',
+  maybe:'<b>Futuro no seguro</b>: <i>will</i> + <i>maybe / perhaps</i>.',
+  plan:'<b>Futuro con plan o intención</b>: <i>be going to</i>.',
+  arranged:'<b>Futuro ya organizado</b> (con hora, sitio o personas): present continuous.',
+  comp:'<b>Comparar</b>: adjetivo corto + <i>-er / -est</i> (<i>cheaper, the fastest</i>); adjetivo largo con <i>more / the most</i> (<i>more comfortable, the most expensive</i>).',
+  adv:'<b>Ventajas y desventajas</b>: <i>An advantage is… / A disadvantage is…</i> + comparativos.'
+ },
+ sections:[
+  {title:'Part 1 – Questions about you',note:'The examiner asks each candidate some questions. (3–4 minutes)',items:[
+   {q:'What’s your name?',tip:'basic',a:'My name is Ana García.'},
+   {q:'Where are you from?',tip:'basic',a:'I’m from Madrid, in Spain.'},
+   {q:'Do you work or are you a student?',tip:'basic',a:'I’m a student. I study English at a school in my city.'},
+   {q:'Where do you live?',tip:'basic',a:'I live in a small flat near the city centre. I live with my family.'}
+  ]},
+  {title:'Part 1 – Topic: free time',items:[
+   {q:'What do you like doing at the weekend?',tip:'habit',a:'I usually go to the park with my friends. I sometimes watch a film at home.'},
+   {q:'Who do you spend your free time with?',tip:'habit',a:'I often spend my free time with my family. On Sundays we always have lunch together.'},
+   {q:'How often do you do sport?',tip:'habit',a:'I play football twice a week. I never go to the gym.'},
+   {q:'What did you do last weekend?',tip:'past',a:'Last Saturday I went to the cinema with my sister. We saw a funny film. I liked it a lot.'},
+   {q:'Now, please tell me something about a hobby you would like to try.',tip:'hyp',a:'I would like to try painting. I think it is relaxing. I would go to a class with my friend.'}
+  ]},
+  {title:'Part 1 – Topic: food and plans',items:[
+   {q:'What is your favourite meal of the day?',tip:'belief',a:'My favourite meal is breakfast. I think it is the most important meal of the day.'},
+   {q:'Who cooks in your home?',tip:'habit',a:'My mother usually cooks. I sometimes help her at the weekend.'},
+   {q:'What are you going to eat this evening?',tip:'plan',a:'I’m going to have fish and salad. I bought the fish this morning.'},
+   {q:'What are you doing next Saturday?',tip:'arranged',a:'I’m having dinner with my friends at eight o’clock. We have a table at an Italian restaurant.'},
+   {q:'Where will you go on your next holiday?',tip:'maybe',a:'I don’t know. Maybe I will go to Portugal. Perhaps I will visit my cousin in Lisbon.'},
+   {q:'Now, please tell me something about a restaurant you like.',tip:'comp',a:'I like a small Italian restaurant near my house. The pizza is very good, and it is cheaper than other restaurants. I go there once a month.'}
+  ]},
+  {title:'Part 2 – Talk together',note:'Here are some pictures that show different ways of travelling. <b>Do you like these different ways of travelling? Say why or why not.</b> The two candidates talk together. (5–6 minutes)',
+   board:'<div class="board"><div>🚆<small>train</small></div><div>🚗<small>car</small></div><div>✈️<small>plane</small></div><div>🚲<small>bike</small></div><div>🚌<small>bus</small></div></div>',items:[
+   {q:'Model conversation between candidate A and candidate B',tip:'comp',a:[['W','Do you like travelling by train?'],['M','Yes, I do. The train is faster than the bus, and it is more comfortable. And you?'],['W','I like the train too, but it is more expensive than the bus. I prefer the bike. It is cheaper.'],['M','Yes, but the bike is slower. And it is not good when it rains.'],['W','That’s true. What do you think about the plane?'],['M','I think the plane is the fastest, but it is the most expensive.'],['W','I agree. And the car?'],['M','I like the car, because I can go with my family.']]},
+   {q:'Do you think travelling by plane is exciting?',tip:'belief',a:'Yes, I think it is exciting, because you can see the clouds. But I think airports are boring.'},
+   {q:'Which of these ways of travelling do you like best?',tip:'comp',a:'I like the train best. It is the most comfortable.'},
+   {q:'Do you prefer travelling alone or with friends? Why?',tip:'adv',a:'I prefer travelling with friends, because it is more fun. An advantage is that it is cheaper. A disadvantage is that it is noisier.'},
+   {q:'Would you like to travel to another country next year? Where?',tip:'hyp',a:'Yes, I would like to go to Italy. I would visit Rome and I would eat a lot of pasta.'}
+  ]}
+ ],
+ closing:`<p class="note"><b>Tips.</b> Give more than one word: answer and add a reason (<i>because…</i>). In Part 2, ask your partner questions too: <i>What do you think? And you? I agree.</i> If you don’t understand, say: <i>Sorry, can you repeat that, please?</i></p>`
+}
 };
