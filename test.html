@@ -106,7 +106,12 @@ td,th{border:1px solid var(--line);padding:6px 12px;text-align:left;font-size:.9
 .board div small{display:block;font-size:.8rem}
 .a1{background:#fff7e0;border:1px solid #e3c768;border-left:5px solid #d9a400;padding:10px 14px;margin:12px 0;line-height:1.5;font-size:.95rem}
 .spq{background:#fff;border:1px solid var(--line);padding:12px 14px;margin:10px 0}
-.spqq{font-weight:bold;margin-bottom:8px}
+.spqrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.spqrow .btn{white-space:nowrap;padding:6px 12px}
+.spqq{font-weight:bold}
+.who{font-weight:normal;color:#555}
+.sug{border-left:4px solid var(--acc);background:#f6f9fa;padding:8px 12px}
+.suglab{font-size:.78rem;font-weight:bold;color:var(--acc);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
 .spa{display:flex;gap:12px;align-items:flex-start}
 .spa .btn{white-space:nowrap;padding:6px 12px}
 .spa p{margin:.15em 0;line-height:1.5}
@@ -262,13 +267,15 @@ let SPK=[];
 function speaking(){const sp=TESTS.speaking;SPK=[];
  if(!sp)return topBar()+`<main><div class="home"><h1>Speaking</h1><p>No speaking material for this test yet.</p><p><button class="btn" data-act="home">Back</button></p></div></main>`;
  const item=it=>{const i=SPK.push(it)-1;const dlg=Array.isArray(it.a);
-  return `<div class="spq"><div class="spqq">${it.q}</div><div class="spa"><button class="btn alt" data-act="say" data-i="${i}" title="Listen to the model answer">▶ Listen</button><div>${dlg?it.a.map(([s,t])=>`<p><b>${s==='W'?'A':'B'}:</b> ${t}</p>`).join(''):`<p>${it.a}</p>`}</div></div>${it.tip&&sp.tips[it.tip]?`<div class="tip">${sp.tips[it.tip]}</div>`:''}</div>`};
+  return `<div class="spq"><div class="spqrow">${dlg?'':`<button class="btn alt" data-act="say" data-i="${i}" data-w="q" title="Listen to the question">▶ Listen</button>`}<div class="spqq">${dlg?it.q:`<span class="who">Examiner:</span> ${it.q}`}</div></div>
+  <div class="sug"><div class="suglab">${dlg?'Ejemplo de conversación sugerida · Suggested conversation':'Ejemplo de respuesta sugerida · Suggested answer'}</div>
+  <div class="spa"><button class="btn alt" data-act="say" data-i="${i}" data-w="a" title="Listen to the suggested answer">▶ Listen</button><div>${dlg?it.a.map(([s,t])=>`<p><b>${s==='W'?'A':'B'}:</b> ${t}</p>`).join(''):`<p>${it.a}</p>`}</div></div></div>${it.tip&&sp.tips[it.tip]?`<div class="tip">${sp.tips[it.tip]}</div>`:''}</div>`};
  return topBar()+`<main><div class="home"><p style="margin:0"><a href="#" data-act="home">← Back</a></p><h1>Speaking – questions and model answers</h1>
  <div class="a1">${sp.notice||''}</div>${sp.intro||''}
  <details class="guide"><summary><b>Qué gramática usar en cada tipo de pregunta</b></summary><ul>${Object.values(sp.tips).map(t=>'<li>'+t+'</li>').join('')}</ul></details>
  ${sp.sections.map(s=>`<h2>${s.title}</h2>${s.note?`<p>${s.note}</p>`:''}${s.board||''}${s.items.map(item).join('')}`).join('')}
  ${sp.closing||''}<p><button class="btn" data-act="home">Back</button></p></div></main>`}
-function say(i){const it=SPK[i];if(!it)return;const lines=Array.isArray(it.a)?it.a:[['N',it.q],['W',it.a]];const q=[];
+function say(i,w){const it=SPK[i];if(!it)return;const lines=w==='q'?[['N',it.q]]:Array.isArray(it.a)?it.a:[['W',it.a]];const q=[];
  lines.forEach(([sp,t])=>{(t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(x=>{if(x.trim())q.push({sp,text:x.trim()})});q.push({pause:350})});
  if(!('speechSynthesis'in window))return;TTS.run(q)}
 function totals(){const t=T(),st=ST();let ok=0,tot=0;const rows=t.parts.map(p=>{const its=p.items.filter(i=>i.type!=='writing');const c=its.filter(i=>correct(i,st)).length;ok+=c;tot+=its.length;return{p,c,n:its.length}});return{ok,tot,rows}}
@@ -304,7 +311,7 @@ const ACT={
  goq(d){go(Number(d.pi),Number(d.si))},
  prev(){const{list,i}=pos();if(i>0)go(...list[i-1])},
  next(){const{list,i}=pos();if(i<list.length-1)go(...list[i+1])},
- play(){play()},say(d){say(Number(d.i))},stop(){TTS.stop();const e=$('#astat');if(e)e.textContent='Stopped.'},
+ play(){play()},say(d){say(Number(d.i),d.w)},stop(){TTS.stop();const e=$('#astat');if(e)e.textContent='Stopped.'},
  askfinish(){const st=ST();let blank=0,fl=0;T().parts.forEach(p=>p.items.forEach(i=>{if(!answered(i,st))blank++;if(st.flags[i.n])fl++}));
   modal(`<b>Finish the test?</b><p>${blank?`You have <b>${blank}</b> question${blank>1?'s':''} without an answer.`:'You have answered all the questions.'}${fl?` You marked <b>${fl}</b> for review.`:''}</p><p>After you finish, you cannot change your answers.</p><div class="acts"><button class="btn alt" data-act="closemodal">Go back</button><button class="btn" data-act="finish">Finish</button></div>`)},
  finish(){finish()},
