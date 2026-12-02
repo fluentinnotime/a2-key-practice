@@ -83,7 +83,7 @@ P.cafe=`<rect width="200" height="150" fill="#f6ecd6"/><rect y="120" width="200"
 P.cinema=`<rect width="200" height="150" fill="#dfeaf0"/><rect x="8" y="26" width="184" height="96" fill="#3a3f55" ${S1}/>
  <rect x="24" y="6" width="152" height="30" rx="3" fill="#f6dd5a" ${S1}/>
  <g fill="#fff" stroke="#222" stroke-width=".6">${[32,48,64,80,96,112,128,144,160,168].map(x=>`<circle cx="${x}" cy="11" r="2"/><circle cx="${x}" cy="31" r="2"/>`).join('')}</g>
- <rect x="62" y="15" width="76" height="12" fill="#222"/><g fill="#fff">${[66,76,86,96,106,116,126].map(x=>`<rect x="${x}" y="18" width="6" height="6"/>`).join('')}</g>
+ <text x="100" y="27" font-size="16" font-family="Arial" font-weight="bold" text-anchor="middle" letter-spacing="2" fill="#222">CINEMA</text>
  <rect x="18" y="50" width="30" height="42" fill="#f4efe0" ${S1}/><polygon points="33,58 36,66 44,66 38,71 40,79 33,74 26,79 28,71 22,66 30,66" fill="#c0563f" stroke="#222" stroke-width=".8"/>
  <rect x="152" y="50" width="30" height="42" fill="#f4efe0" ${S1}/><circle cx="167" cy="66" r="8" fill="#4f8fb3" ${S1}/><path d="M158 82 H176" ${S1}/>
  <rect x="74" y="60" width="52" height="62" fill="#c0563f" ${S1}/><path d="M100 60 V122" ${S1}/><circle cx="96" cy="92" r="1.6" fill="#f6dd5a"/><circle cx="104" cy="92" r="1.6" fill="#f6dd5a"/>
