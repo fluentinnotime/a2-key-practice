@@ -92,5 +92,36 @@ P.cinema=`<rect width="200" height="150" fill="#dfeaf0"/><rect x="8" y="26" widt
  ${stand(124,144,MAN,[112,118],null)}<path d="M106 104 H118 L116 120 H108Z" fill="#fff" ${S1}/><path d="M110 104 L111 120 M114 104 L113 120" stroke="#c0563f" stroke-width="1.4"/>
  <g fill="#f6dd5a" stroke="#222" stroke-width=".6"><circle cx="108" cy="103" r="2.6"/><circle cx="112" cy="101" r="2.8"/><circle cx="116" cy="103" r="2.6"/></g>`;
 
+/* --- pictures added for Practice Test 2 --- */
+const flower=(x,y,c)=>[0,72,144,216,288].map(a=>`<circle cx="${(x+11*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(y-11*Math.cos(a*Math.PI/180)).toFixed(1)}" r="8.5" fill="${c}" ${S1}/>`).join('')+`<circle cx="${x}" cy="${y}" r="6" fill="#f6dd5a" ${S1}/>`;
+P.flowers=`<path d="M100 132 L68 52 M100 132 L100 40 M100 132 L132 52" stroke="#4c7a3f" stroke-width="4" stroke-linecap="round"/><path d="M84 92 q-16 -4 -18 -18 q14 2 18 18z M116 92 q16 -4 18 -18 q-14 2 -18 18z" fill="#6fa35a" ${S1}/>
+ ${flower(68,48,'#e8738a')}${flower(132,48,'#b98be0')}${flower(100,36,'#f29a4a')}
+ <path d="M72 96 H128 L112 140 H88Z" fill="#f1e3c0" ${S}/><path d="M86 112 q14 -9 28 0 q-14 9 -28 0z" fill="#c0563f" ${S1}/>`;
+P.cake=`<ellipse cx="100" cy="126" rx="78" ry="13" fill="#fff" ${S}/><path d="M44 78 V120 Q100 136 156 120 V78Z" fill="#f4d7a1" ${S}/>
+ <ellipse cx="100" cy="78" rx="56" ry="15" fill="#f2a7b5" ${S}/><path d="M44 78 q7 16 14 2 q7 18 14 3 q7 16 14 2 q7 18 14 3 q7 16 14 2 q7 18 14 3 q7 16 14 2 q7 12 14 -17" fill="#f2a7b5" ${S1}/>
+ <path d="M44 100 Q100 116 156 100" fill="none" stroke="#c98d4a" stroke-width="2"/>
+ ${[76,100,124].map(x=>`<rect x="${x-2.5}" y="50" width="5" height="26" fill="#7fb2c9" ${S1}/><path d="M${x} 36 q6 8 0 13 q-6 -5 0 -13z" fill="#f6dd5a" ${S1}/>`).join('')}`;
+P.chocolates=`<rect x="34" y="30" width="132" height="92" rx="7" fill="#7b4a2b" ${S}/><rect x="44" y="40" width="112" height="72" rx="3" fill="#e9d2a8" ${S1}/>
+ ${[62,100,138].map(x=>[60,92].map(y=>`<circle cx="${x}" cy="${y}" r="14" fill="#f4e6c8" ${S1}/><circle cx="${x}" cy="${y}" r="10.5" fill="#5a3216" ${S1}/><path d="M${x-5} ${y-3} q5 -5 10 0" fill="none" stroke="#a9744a" stroke-width="1.6" stroke-linecap="round"/>`).join('')).join('')}`;
+P.bus=`<path d="M10 124 H190" stroke="#666" stroke-width="3"/><rect x="18" y="34" width="164" height="80" rx="12" fill="#d9523a" ${S}/>
+ <rect x="28" y="44" width="30" height="28" rx="3" fill="#dff1f7" ${S1}/><rect x="64" y="44" width="30" height="28" rx="3" fill="#dff1f7" ${S1}/><rect x="100" y="44" width="30" height="28" rx="3" fill="#dff1f7" ${S1}/>
+ <rect x="140" y="44" width="30" height="62" rx="3" fill="#dff1f7" ${S1}/><path d="M155 44 V106" ${S1}/><path d="M18 84 H136" stroke="#f1d27a" stroke-width="5"/>
+ <circle cx="56" cy="116" r="12" fill="#444" ${S}/><circle cx="56" cy="116" r="4" fill="#bbb"/><circle cx="120" cy="116" r="12" fill="#444" ${S}/><circle cx="120" cy="116" r="4" fill="#bbb"/><circle cx="176" cy="96" r="4" fill="#f6dd5a" ${S1}/>`;
+P.bike=`<circle cx="52" cy="98" r="30" fill="none" stroke="#222" stroke-width="4"/><circle cx="148" cy="98" r="30" fill="none" stroke="#222" stroke-width="4"/>
+ <path d="M52 98 L84 54 H128 L148 98 M84 54 L100 98 H52 M100 98 L128 54" fill="none" stroke="#2f6f8f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M128 54 L122 36 H138" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 48 H96" stroke="#222" stroke-width="7" stroke-linecap="round"/><path d="M84 54 V48" stroke="#222" stroke-width="3"/>
+ <circle cx="100" cy="98" r="7" fill="#f1d27a" ${S}/><circle cx="52" cy="98" r="4" fill="#222"/><circle cx="148" cy="98" r="4" fill="#222"/>`;
+P.car=`<path d="M10 118 H190" stroke="#666" stroke-width="3"/><path d="M18 106 V84 Q18 76 28 74 L52 70 L70 46 Q74 40 82 40 H124 Q132 40 137 46 L156 70 L174 76 Q182 78 182 88 V106Z" fill="#4f8fb3" ${S}/>
+ <path d="M62 70 L76 50 H98 V70Z M104 50 H126 L142 70 H104Z" fill="#dff1f7" ${S1}/><path d="M100 70 V104" ${S1}/><rect x="108" y="78" width="10" height="4" rx="2" fill="#222"/>
+ <circle cx="56" cy="108" r="14" fill="#444" ${S}/><circle cx="56" cy="108" r="5" fill="#bbb"/><circle cx="146" cy="108" r="14" fill="#444" ${S}/><circle cx="146" cy="108" r="5" fill="#bbb"/><rect x="172" y="84" width="9" height="7" rx="2" fill="#f6dd5a" ${S1}/>`;
+const key=(x,y,r,c)=>`<g transform="rotate(${r} ${x} ${y})"><circle cx="${x}" cy="${y}" r="15" fill="${c}" ${S}/><circle cx="${x}" cy="${y-5}" r="4.5" fill="#fff" ${S1}/><path d="M${x-4} ${y+14} H${x+4} V${y+70} H${x+14} V${y+60} H${x+4} V${y+50} H${x+12} V${y+42} H${x+4}" fill="${c}" ${S}/><rect x="${x-4}" y="${y+14}" width="8" height="58" fill="${c}" ${S}/></g>`;
+P.keys=`<circle cx="100" cy="34" r="20" fill="none" stroke="#777" stroke-width="5"/>${key(86,56,22,'#d8b24a')}${key(114,56,-20,'#b9c2c8')}`;
+P.wallet=`<path d="M52 44 H150 V60 H52Z" fill="#9bc48f" ${S1}/><path d="M60 50 H142" stroke="#5f8a55" stroke-width="2"/>
+ <rect x="34" y="52" width="132" height="76" rx="9" fill="#8a5a33" ${S}/><path d="M34 74 H166" stroke="#5f3c1f" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M118 78 H170 Q176 78 176 84 V102 Q176 108 170 108 H118 Q108 108 108 93 Q108 78 118 78Z" fill="#a06c40" ${S}/><circle cx="124" cy="93" r="6" fill="#f1d27a" ${S1}/>`;
+P.umbrella=`<path d="M100 22 V118 Q100 134 86 134 Q74 134 74 122" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+ <path d="M24 82 Q28 26 100 22 Q172 26 176 82 Q164 68 150 82 Q138 68 125 82 Q112 68 100 82 Q88 68 75 82 Q62 68 50 82 Q36 68 24 82Z" fill="#c0563f" ${S}/>
+ <path d="M100 22 Q76 44 75 82 M100 22 Q124 44 125 82 M100 22 Q52 36 50 82 M100 22 Q148 36 150 82" fill="none" stroke="#8f3a29" stroke-width="1.5"/><path d="M100 12 V22" stroke="#222" stroke-width="4" stroke-linecap="round"/>`;
+
 window.A2KEY_PICS={};for(const k in P)window.A2KEY_PICS[k]=svg(P[k]);
 })();
